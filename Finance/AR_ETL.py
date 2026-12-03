@@ -57,7 +57,7 @@ time.sleep(2)
 browser.find_element(By.XPATH,'//*[@id="SysOperationTemplateForm_2_Fld6_1"]/div/div').click()
 time.sleep(2)
 
-browser.find_element(By.XPATH,'//input[@value="YKCustomerAging"]').click()
+browser.find_element(By.XPATH,'//input[@value="YKCustomerAgingV2"]').click()
 time.sleep(2)
 
 #currency filter
@@ -188,10 +188,13 @@ except:
     print("switched on")
 
 #aging period definition
-browser.find_element(By.XPATH,'//*[@id="SysOperationTemplateForm_2_Fld6_1"]/div/div').click()
-time.sleep(2)
+ap_def = browser.find_element(By.XPATH,'//*[@id="SysOperationTemplateForm_2_Fld6_1"]/div/div')
 
-# browser.find_element(By.XPATH,'//input[@value="AgingYU"]').click()
+ap_def.click()
+time.sleep(2)
+browser.find_element(By.XPATH,'(//*[@title="YU_AR" and @value="YU_AR"])[1]').click()
+
+time.sleep(2)
 time.sleep(2)
 # ok button to load report
 browser.find_element(By.XPATH, '//*[@id="SysOperationTemplateForm_2_CommandButton"]').click()

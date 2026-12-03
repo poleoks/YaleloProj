@@ -18,8 +18,8 @@ import os
     # "C:\Users\Administrator\Documents\Python_Automations\Harvest\excel_upload_harvest_logger.py"
 
 #%%
-file_path='C:/Users/Administrator/Documents/Python_Automations/Harvest/YU - Harvest Data Logger.csv'
-fp='C:/Users/Administrator/Documents/Python_Automations/Harvest/YU - Harvest Data Logger.xlsx'
+file_path='C:/Users/Administrator/Documents/Python_Automations/Harvest/YUHarvest Data Logger.csv'
+fp='C:/Users/Administrator/Documents/Python_Automations/Harvest/Logman_data_Nov.xlsx'
 
 
 try:
@@ -48,7 +48,7 @@ conn=mysql.connector.connect(
 my_cursor=conn.cursor()
 
 # SQL query to select top 5 rows
-sql = "SELECT * FROM productionlogsheet where DATE(datetime) >= CURRENT_DATE - INTERVAL 6 MONTH"
+sql = "SELECT * FROM productionlogsheet where DATE(datetime)  between '2026-05-01' and '2026-10-31' order by datetime desc"
 # where datetime <= '2024-02-20'
 # Execute the query
 my_cursor.execute(sql)
@@ -67,3 +67,5 @@ df.datetime = pd.to_datetime(df.datetime).dt.date
 
 df2 = df[df.datetime ==max(df.datetime)]
 print(f"{df2.columns,df.tail()}, total harvest: {df2.netweight.astype('float').sum()}")
+
+df.to_csv("harvest_data.csv", index=False)

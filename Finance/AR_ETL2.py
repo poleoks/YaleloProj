@@ -60,7 +60,7 @@ for i in range(1, 2000,1):
     browser.find_element(By.XPATH,'//*[@id="SysOperationTemplateForm_2_Fld6_1"]/div/div').click()
     time.sleep(2)
 
-    browser.find_element(By.XPATH,'//input[@value="YKCustomerAging"]').click()
+    browser.find_element(By.XPATH,'//input[@value="YKCustomerAgingV2"]').click()
     time.sleep(2)
 
     #currency filter
@@ -173,13 +173,6 @@ for i in range(1, 2000,1):
     # browser.find_element(By.XPATH,'//*[@id="SysOperationTemplateForm_2_Fld5_1_list_item0"]').click()
     time.sleep(2)
 
-    #currency filter
-    currency_filter=browser.find_element(By.XPATH,'//*[@id="SysOperationTemplateForm_2_Fld7_1_input"]')
-    currency_filter.clear()
-
-    time.sleep(2)
-    currency_filter.send_keys("Accounting currency")
-    time.sleep(2)
 
     #negative balance
     try:
@@ -191,11 +184,23 @@ for i in range(1, 2000,1):
         print("switched on")
 
     #aging period definition
-    browser.find_element(By.XPATH,'//*[@id="SysOperationTemplateForm_2_Fld6_1"]/div/div').click()
+    # browser.find_element(By.XPATH,'//*[@id="SysOperationTemplateForm_2_Fld6_1"]/div/div').click()
+    ap_def = browser.find_element(By.XPATH,'//*[@id="SysOperationTemplateForm_2_Fld6_1"]/div/div')
+    
+    ap_def.click()
     time.sleep(2)
-
-    # browser.find_element(By.XPATH,'//input[@value="AgingYU"]').click()
+    browser.find_element(By.XPATH,'(//*[@title="YU_AR" and @value="YU_AR"])[1]').click()
+    
     time.sleep(2)
+    
+    #currency filter
+    currency_filter=browser.find_element(By.XPATH,'//*[@id="SysOperationTemplateForm_2_Fld7_1_input"]')
+    currency_filter.clear()
+    
+    time.sleep(2)
+    currency_filter.send_keys("Accounting currency")
+    time.sleep(2)
+    
     # ok button to load report
     browser.find_element(By.XPATH, '//*[@id="SysOperationTemplateForm_2_CommandButton"]').click()
 
