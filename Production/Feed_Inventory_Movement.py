@@ -53,10 +53,11 @@ pbi_sign_in(repo_url=report_url)
 for jj in ['BS','GA','GB','GC','GD','GE','GF','GG','GH','GI','NA','NB','NC','ND']:
     try:
         browser.find_element(By.XPATH, f"//*[@title='{jj}']").click()
-        time.sleep(5)
+        time.sleep(7)
         # Take a screenshot of the report and save it to a file
         browser.save_screenshot(f"{ss_path}/{jj}_Feed.png")
         print(f"{jj} screenshot taken!")
+        time.sleep(2)
     except:
         pass
 
@@ -78,6 +79,13 @@ groups_t = [
     'FEED LOGISTICS', 'FEED LOGISTICS', 'FEED LOGISTICS', 'FEED LOGISTICS', 'FEED LOGISTICS', 
     'Pole D&A'
     ]
+
+# test_groups_t = ['Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A',
+#                  'Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A',
+#                  'Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A',
+#                  'Pole D&A','Pole D&A','Pole D&A'
+#                  ]
+
 messages_t = [
     'Platform: GA_Feed', 'Platform: GB_Feed', 'Platform: GC_Feed', 'Platform: GD_Feed', 
     'Platform: GE_Feed', 'Platform: GF_Feed', 'Platform: GG_Feed', 'Platform: GH_Feed',

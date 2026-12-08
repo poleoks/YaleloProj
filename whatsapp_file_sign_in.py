@@ -43,84 +43,104 @@ def whatsapp_sign_in(whatsapp_owner):
     return browser
 
 
-
-def whatsapp_share(recipient_group, wsp_message,wsp_file, directory, profile_owner):
-    #whatsapp
-    browser=whatsapp_sign_in(profile_owner)
+MIN_FILE_SIZE_BYTES = 60 * 1024
+def whatsapp_share(recipient_group, wsp_message, wsp_file, directory, profile_owner):
+    browser = whatsapp_sign_in(profile_owner)
     group_data = {}
+
     for group, message, file in zip(recipient_group, wsp_message, wsp_file):
+        file_path = os.path.join(directory, file)
+        if not os.path.exists(file_path):
+            print(f"⏭️ Skipping '{file}' for '{group}': file not found.")
+            continue
+
+        file_size = os.path.getsize(file_path)
+        if file_size <= MIN_FILE_SIZE_BYTES:
+            print(f"⏭️ Skipping '{file}' for '{group}': size ({file_size} bytes) is not > {MIN_FILE_SIZE_BYTES} bytes.")
+            continue
+
         if group not in group_data:
-            # Initialize the group with a list of (message, file) tuples
             group_data[group] = []
-        # Append the message and file for this group
-        group_data[group].append((message, file))
+        group_data[group].append((message, file_path))
+
+    if not group_data:
+        print("No files met the size requirement (> 60 KB). Nothing sent.")
+        return
+
     for group_name, messages_and_files in group_data.items():
         # --- 1. SEARCH & SELECT GROUP (Done once per group) ---
         print(f"Searching for group: {group_name}")
-        search_xpath = '//*[@aria-label="Search or start a new chat"]' #'//div[@contenteditable="true"][@data-tab="3"]'
+        search_xpath = '//*[@aria-label="Search or start a new chat"]'
         search_box = WebDriverWait(browser, 500).until(
             EC.presence_of_element_located((By.XPATH, search_xpath))
         )
         search_box.clear()
         time.sleep(3)
 
-        # Use group_name for search/paste
         pyperclip.copy(group_name)
-        search_box.send_keys(Keys.SHIFT, Keys.INSERT) # Keys.CONTROL + "v" for windows users
+        search_box.send_keys(Keys.SHIFT, Keys.INSERT)
         time.sleep(2)
 
         group_xpath = f'//*[@title="{group_name}"]'
         group_title = WebDriverWait(browser, 500).until(
             EC.presence_of_element_located((By.XPATH, group_xpath))
         )
-        
+
         browser.execute_script("arguments[0].scrollIntoView();", group_title)
         group_title.click()
         time.sleep(5)
 
         # --- 2. INNER LOOP: SEND ALL FILES AND MESSAGES ---
-        # messages_and_files is a list of (message, file) tuples for the current group
-        for wsp_message, wsp_file in messages_and_files:
-            print(f"Sending file '{wsp_file}' and message to {group_name}...")
+        for msg, file_path in messages_and_files:
+            print(f"Sending file '{os.path.basename(file_path)}' and message to {group_name}...")
 
-            print("File attached, waiting for preview to load...")
-            # txt_xpath = '(//div[@contenteditable="true"][@role="textbox"])[2]' # This is likely the CAPTION box now
             txt_xpath = '//*[@aria-placeholder="Type a message"]'
-            # Wait for the caption box in the *preview* window
             txt_box = WebDriverWait(browser, 35).until(
-                EC.presence_of_element_located((By.XPATH,txt_xpath))
+                EC.presence_of_element_located((By.XPATH, txt_xpath))
             )
 
-            # Paste the DataFrame text
-            os.chdir(directory)
-            img = Image.open(f'{wsp_file}')
+            img = Image.open(file_path)
             copy_img_to_clipboard(img)
 
             time.sleep(1)
             txt_box.send_keys(Keys.CONTROL, 'v')
-            time.sleep(10)
-            msg_box = WebDriverWait(browser, 5).until(
-                EC.presence_of_element_located((By.XPATH,'(//*[@aria-placeholder="Type a message"])[1]'))
+            time.sleep(3)
+
+            wait = WebDriverWait(browser, 25)
+
+            # 1. Wait until visible & clickable (not just present in the DOM)
+            msg_box = wait.until(
+                EC.element_to_be_clickable((By.XPATH, '(//*[@aria-label="Add a caption"])[1]'))
             )
-            # # Copy and paste the specific message for this file
-            pyperclip.copy(f'{wsp_message}')
+
+            # 2. Focus the box explicitly
+            msg_box.click()
+            time.sleep(1)  # Optional: small delay to ensure focus
+            msg_box.clear()  # Optional: clear any pre-existing text
+            time.sleep(1)  # Optional: small delay after clearing
+
+            # 3. Copy text cleanly
+            pyperclip.copy(str(msg))
+
+            # 4. Paste (use Keys.CONTROL, "v" if SHIFT+INSERT is inconsistent in your browser/app)
             msg_box.send_keys(Keys.SHIFT, Keys.INSERT)
 
-            
-            # Send message (which also sends the attached file)
-            # msg_box.send_keys(Keys.ENTER)
-            # Find Send button in attachment preview
-            send_button = WebDriverWait(browser, 65).until(
-                EC.element_to_be_clickable(
-                    (By.XPATH,
-                    '//*[@ aria-label="Send 1 selected"]')
-                )
-            )
+            # 5. Wait until the box actually contains text before sending
+            wait.until(lambda d: len((msg_box.get_attribute("value") or msg_box.text or "").strip()) > 0)
 
-            send_button.click()
+            # 6. Send (if this app sends via Enter)
+            msg_box.send_keys(Keys.RETURN)
+            print(f"Message sent to {group_name}: {msg}")
 
-            time.sleep(5)
-            
-        print(f"✅ Finished sending all items to {group_name}.")
+
+            # send_button = WebDriverWait(browser, 25).until(
+            #     EC.element_to_be_clickable(
+            #         (By.XPATH, '//*[@aria-label="Send 1 selected"]')
+            #     )
+            # )
+            # send_button.click()
+            # print(f"File sent to {group_name}")
+            # 7. Wait until the latest outgoing message shows a single or double tick via aria-label
+            time.sleep(10)  # Optional: small delay to allow message to be sent
 
     print("Image sent via WhatsApp. Browser exiting (or proceeding with next steps)...")
