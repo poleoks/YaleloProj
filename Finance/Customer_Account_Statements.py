@@ -23,7 +23,7 @@ start_date= datetime.today() - timedelta(days=60)
 start_date= start_date.strftime('%Y-%m-%d')
 print(formatted_date)
 # file_location=f"Customer Credit Report - {end_date}.xlsx"
-download_path="C:/Users/Administrator/Downloads"
+download_path="C:/Users/Administrator/Downloads/"
 download_address = os.path.join(download_path, "Customer account statement*.pdf")
 
 for d in glob.glob(download_address):
@@ -102,7 +102,8 @@ for customer, gmail_ac in customer_list.items():
                 (By.XPATH, '//*[@id="CustTable_AccountNum_3_0_0_input"]')
             )
         )
-
+    time.sleep(2)
+    print(f"Double-clicking on account number for {customer}...")
     ActionChains(browser).double_click(element).perform()
 
     print(f"Opening account details for {customer}...")

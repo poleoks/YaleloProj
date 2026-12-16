@@ -152,16 +152,6 @@ print("Date filter start date set")
 
 time.sleep(2)
 
-WebDriverWait(browser,15).until(
-        EC.presence_of_element_located((By.XPATH,'(//*[@aria-label="Filter field: Physical date, operator: between"])[1]'))
-        ).clear()
-time.sleep(1)
-print("Start Physical date cleared")
-WebDriverWait(browser,15).until(
-        EC.presence_of_element_located((By.XPATH,'(//*[@aria-label="Filter field: Physical date, operator: between"])[2]'))
-        ).clear()
-print("End Physical date cleared")
-time.sleep(1)
 en_date = WebDriverWait(browser,15).until(
         EC.presence_of_element_located((By.XPATH,'(//*[@aria-label="Filter field: Financial date, operator: between"])[2]'))
         )

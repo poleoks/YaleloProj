@@ -120,4 +120,3 @@ for i in glob.glob(f"{dir_path_}*Feed.png"):
     os.remove(i)
     print(f"{i} removed successfully!")
 print("All temp files removed successfully!")
-# %%

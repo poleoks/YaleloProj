@@ -43,7 +43,7 @@ def whatsapp_sign_in(whatsapp_owner):
     return browser
 
 
-MIN_FILE_SIZE_BYTES = 60 * 1024
+MIN_FILE_SIZE_BYTES = 50 * 1024
 def whatsapp_share(recipient_group, wsp_message, wsp_file, directory, profile_owner):
     browser = whatsapp_sign_in(profile_owner)
     group_data = {}
@@ -141,6 +141,6 @@ def whatsapp_share(recipient_group, wsp_message, wsp_file, directory, profile_ow
             # send_button.click()
             # print(f"File sent to {group_name}")
             # 7. Wait until the latest outgoing message shows a single or double tick via aria-label
-            time.sleep(10)  # Optional: small delay to allow message to be sent
+            time.sleep(20)  # Optional: small delay to allow message to be sent
 
     print("Image sent via WhatsApp. Browser exiting (or proceeding with next steps)...")

@@ -53,7 +53,7 @@ LEFT JOIN y360.Crate c ON h.CrateId = c.CrateId
 LEFT JOIN y360.Crate cn on h.NewCrateId = cn.CrateId
 LEFT JOIN y360.Destination d ON h.DestinationId = d.DestinationId
 LEFT JOIN y360.Destination dn on h.NewDestinationId = dn.DestinationId
-where DATE(CONVERT_TZ(h.CreatedOn, '+00:00', '+03:00')) = CURDATE()
+where DATE(CONVERT_TZ(h.CreatedOn, '+00:00', '+03:00')) = CURDATE() and h.DeleteStatus=0
 """
 cursor.execute(query)
 rows = cursor.fetchall()

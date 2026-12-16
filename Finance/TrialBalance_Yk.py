@@ -99,6 +99,21 @@ def get_first_and_last_days_last_12_months():
             br.send_keys(Keys.ENTER)
             time.sleep(1)
             print(f"Fetching data for the period: {first_day} to {last_day}")
+            
+            # Setting the financial dimension
+            dim = WebDriverWait(browser, 60).until(
+                EC.element_to_be_clickable((By.XPATH, '//*[contains(@id,"ledgertrialbalancelistpage") and contains(@id,"DimensionSetName_input")]'))
+            )
+            dim.click()
+            time.sleep(1)
+            dim.send_keys(Keys.CONTROL, "a")   # select whatever is already in the field
+            dim.send_keys(Keys.DELETE)
+            time.sleep(1)
+            dim.send_keys("ChargeItems")
+            time.sleep(1)
+            dim.send_keys(Keys.TAB)            # TAB confirms a D365 lookup without opening the dropdown
+            time.sleep(1)
+            print("Financial dimension set: ChargeItems")
 
 
             br=WebDriverWait(browser,60).until(
