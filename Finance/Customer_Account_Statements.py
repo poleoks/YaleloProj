@@ -28,44 +28,38 @@ print(formatted_date)
 
 download_path="C:/Users/Administrator/Downloads/"
 download_address = os.path.join(download_path, "Customer account statement*.pdf")
+from gmail_sender import gmail_function
+# for d in glob.glob(download_address):
+#     if os.path.exists(d):
+#         os.remove(d)
+#         print(f"Deleted file: {d}")
+#     else:
+#         print(f"File not found: {d}")
 
-for d in glob.glob(download_address):
-    if os.path.exists(d):
-        os.remove(d)
-        print(f"Deleted file: {d}")
-    else:
-        print(f"File not found: {d}")
 
-try:
-    browser.get('https://fw-d365-prod.operations.dynamics.com/?cmp=yu&mi=CustTableListPage')
-    print("Browser initialized successfully")
-    time.sleep(5)
-    browser.maximize_window()
-except:
-    print("Error occurred while initializing the browser")
 
 
 customer_list = [
-    {"customer": "YUCS007697", "name": "Kampala Serena ", "email": "jeanne.ahairwe@serenahotels.com"},
-    {"customer": "YUCS004247", "name": "D A Fish and More Freshness Uganda", "email": "kiyingirichard32@gmail.com"},
-    {"customer": "YUCS002280", "name": "Rhino Restaurant ", "email": "Info@comforthotel.co.ug"},
-    {"customer": "YUCS002701", "name": "Hotel la Vena ", "email": "lavenahotel81@gmail.com"},
-    {"customer": "YUCS002169", "name": "Kalanoga resort ", "email": "reservations@kalanoga.com"},
-    {"customer": "YUCS002260", "name": "Forest Park resort ", "email": "forestparkresort@gmail.com"},
-    {"customer": "YUCS002289", "name": "Natures green resort ", "email": "ybirigwa@yahoo.com"},
-    {"customer": "YUCS003081", "name": "Zal Psalms resort ", "email": "zalpalms@gmail.com"},
-    {"customer": "YUCS002925", "name": "Caramel café ", "email": "caramelacc2018@gmail.com"},
-    {"customer": "YUCS002185", "name": "Fresh Kyenyanja ", "email": "benardnsengiyunva@gmail.com"},
-    {"customer": "YUCS002095", "name": "Jinja Sailing Club ", "email": "accounts@jinjasailingclub.com"},
-    {"customer": "YUCS007125", "name": "MADA HOLDINGS ( JINJA NILE RESORT", "email": "fcug@madahotels.com"},
-    {"customer": "YUCS001610", "name": "Bertha's Kitchen", "email": "berthamusinguzi@gmail.com"},
-    {"customer": "YUCS002155", "name": "Oakridge catering  and hospitality ", "email": "oaksridge.hosp@gmail.com"},
-    {"customer": "YUCS001951", "name": "Latitude Zero Degrees Limited", "email": "0accounts2@thelatitudehotels.com"},
-    {"customer": "YUCS002244", "name": "Sokony Africa Limited", "email": "accounts@qualityhill.biz,eowora@lepetitvillage.net,pnamususwa@lepetitvillage.net"},
-    {"customer": "YUCS001733", "name": "Mapenzi Grill", "email": "Jeraldoboth14@gmail.com"},
-    {"customer": "YUCS001911", "name": "Extreme park Busiika", "email": "Accounts@extremeadventures.co.ug"},
-    {"customer": "YUCS002175", "name": "Villa Kololo", "email": "finance.villakololo@gmail.com"},
-    {"customer": "YUCS004127", "name": "Great Habib ", "email": "minahnabs@gmail.com"}
+    {"customer": "YUCS007697", "name": "Kampala Serena ", "email": "poleoks@gmail.com"},#jeanne.ahairwe@serenahotels.com"},
+    {"customer": "YUCS004247", "name": "D A Fish and More Freshness Uganda", "email": "poleoks@gmail.com"},#kiyingirichard32@gmail.com"},
+    {"customer": "YUCS002280", "name": "Rhino Restaurant ", "email": "poleoks@gmail.com"},#Info@comforthotel.co.ug"},
+    {"customer": "YUCS002701", "name": "Hotel la Vena ", "email": "poleoks@gmail.com"},#lavenahotel81@gmail.com"},
+    {"customer": "YUCS002169", "name": "Kalanoga resort ", "email": "poleoks@gmail.com"},#reservations@kalanoga.com"},
+    {"customer": "YUCS002260", "name": "Forest Park resort ", "email": "poleoks@gmail.com"},#forestparkresort@gmail.com"},
+    {"customer": "YUCS002289", "name": "Natures green resort ", "email": "poleoks@gmail.com"},#ybirigwa@yahoo.com"},
+    {"customer": "YUCS003081", "name": "Zal Psalms resort ", "email": "poleoks@gmail.com"},#zalpalms@gmail.com"},
+    {"customer": "YUCS002925", "name": "Caramel café ", "email": "poleoks@gmail.com"},#caramelacc2018@gmail.com"},
+    {"customer": "YUCS002185", "name": "Fresh Kyenyanja ", "email": "poleoks@gmail.com"},#benardnsengiyunva@gmail.com"},
+    {"customer": "YUCS002095", "name": "Jinja Sailing Club ", "email": "poleoks@gmail.com"},#accounts@jinjasailingclub.com"},
+    {"customer": "YUCS007125", "name": "MADA HOLDINGS ( JINJA NILE RESORT", "email": "poleoks@gmail.com"},#fcug@madahotels.com"},
+    {"customer": "YUCS001610", "name": "Bertha's Kitchen", "email": "poleoks@gmail.com"},#berthamusinguzi@gmail.com"},
+    {"customer": "YUCS002155", "name": "Oakridge catering  and hospitality ", "email": "poleoks@gmail.com"},#oaksridge.hosp@gmail.com"},
+    {"customer": "YUCS001951", "name": "Latitude Zero Degrees Limited", "email": "poleoks@gmail.com"},#0accounts2@thelatitudehotels.com"},
+    {"customer": "YUCS002244", "name": "Sokony Africa Limited", "email": "poleoks@gmail.com"},#accounts@qualityhill.biz,eowora@lepetitvillage.net,pnamususwa@lepetitvillage.net"},
+    {"customer": "YUCS001733", "name": "Mapenzi Grill", "email": "poleoks@gmail.com"},#Jeraldoboth14@gmail.com"},
+    {"customer": "YUCS001911", "name": "Extreme park Busiika", "email": "poleoks@gmail.com"},#Accounts@extremeadventures.co.ug"},
+    {"customer": "YUCS002175", "name": "Villa Kololo", "email": "poleoks@gmail.com"},#finance.villakololo@gmail.com"},
+    {"customer": "YUCS004127", "name": "Great Habib ", "email": "poleoks@gmail.com"}#minahnabs@gmail.com"}
     ]
 for customer, name_, gmail_ac in [(x['customer'], x['name'], x['email']) for x in customer_list]:
     print(customer, name_, gmail_ac)
@@ -144,13 +138,31 @@ for customer, name_, gmail_ac in [(x['customer'], x['name'], x['email']) for x i
     for attempt in range(1, max_attempts + 1):
         # try:        
         #     for d in download_address:
-        #         if os.path.exists(d):
-        #             os.remove(d)
-        #             print(f"Deleted file: {d}")
-        #         else:
-        #             print(f"File not found: {d}")
+        #         os.remove(d)
+        #         print(f"Deleted file: {d}")
+        #     else:
+        #         print(f"File not found: {d}")
         # except Exception as e:
-        #     print(f"Error deleting file: {e}")    
+        #     print(f"Error deleting file: {e}")   
+        import os
+
+        download_path = r"C:/Users/Administrator/Downloads"
+        base_pattern = "Customer account statement*"
+        extensions = (".pdf", ".crdownload", ".tmp")
+
+        matched_files = []
+        for ext in extensions:
+            pattern = os.path.join(download_path, f"{base_pattern}{ext}")
+            matched_files.extend(glob.glob(pattern))
+
+        for file_path in matched_files:
+            try:
+                os.remove(file_path)
+                print(f"Removed: {file_path}")
+            except OSError as e:
+                print(f"Could not remove {file_path}: {e}")        
+        
+         
         number = random.randint(1, 10)
         numbere = random.randint(1, 10)
         start_date = (datetime.today() - timedelta(days=attempt+60+number)).strftime('%m/%d/%Y')
@@ -240,10 +252,35 @@ for customer, name_, gmail_ac in [(x['customer'], x['name'], x['email']) for x i
     )
 
     # Wait for the file to download (this might need adjustments based on download time)
-    WebDriverWait(browser, 2*60).until(
-         lambda driver: len(f"{download_address}") > len(f_path)
-         )
-    print("Export to PDF completed")
+    download_path = r"C:/Users/Administrator/Downloads"
+    base_pattern = "Customer account statement*"
+
+
+    def download_finished(driver):
+        pdf_files = glob.glob(os.path.join(download_path, f"{base_pattern}.pdf"))
+        temp_files = (
+            glob.glob(os.path.join(download_path, f"{base_pattern}.cr*"))
+            + glob.glob(os.path.join(download_path, f"{base_pattern}.temp*"))
+            + glob.glob(os.path.join(download_path, f"{base_pattern}.tmp*"))
+        )
+
+        # Wait until at least one PDF exists, no temp files remain, and file size is non-zero and stable
+        if not pdf_files or temp_files:
+            return False
+
+        latest_pdf = max(pdf_files, key=os.path.getmtime)
+        size_1 = os.path.getsize(latest_pdf)
+        if size_1 == 0:
+            return False
+
+        time.sleep(0.5)
+        size_2 = os.path.getsize(latest_pdf)
+        return size_1 == size_2
+
+
+    WebDriverWait(browser, 120).until(download_finished)
+    
+    
 
 
     # name the email subject
@@ -253,23 +290,23 @@ for customer, name_, gmail_ac in [(x['customer'], x['name'], x['email']) for x i
     body = f"Greetings {name_},\nI trust this email finds you well.\nPlease find attached your statement for your reconciliation and subsequent payment upon completion.\nKindly ensure that this amount is settled promptly.\n\nYour cooperation will be greatly appreciated."
     # Define the file to attach
 
-    # from YaleloProj.gmail_sender import gmail_function
-    
+    # from YaleloProj.gmail_sender import gmail_function   
    
 
-    if download_address:
-        attachment_path = download_address[-1]
-        from gmail_sender import gmail_function
-        gmail_function(
-            f'{gmail_ac}, vguzman@yalelo.ug, btumwebaze@yalelo.ug, areasaleslead@yalelo.ug',
-            subject_line=subject,
-            email_body=body,
-            attachment_path=attachment_path
-        )
-        print(f"Email sent to {name_} with attachment {attachment_path}")
-        time.sleep(5)
-        os.remove(attachment_path)
-        print(f"{name_} file deleted")
+    # if download_address:
+    attachment_path = "C:/Users/Administrator/Downloads/Customer account statement.pdf"
+   
+    gmail_function(
+        f'{gmail_ac}', #, vguzman@yalelo.ug, btumwebaze@yalelo.ug, areasaleslead@yalelo.ug',
+        subject_line=subject,
+        email_body=body,
+        attachment_path=attachment_path
+    )
+    print(f"Email sent to {name_} with attachment {attachment_path}")
+    time.sleep(3)
+    
+
+    print(f"{name_} file deleted")
     time.sleep(2)
     # else:
     #     print("No customer account statement PDF found.")
