@@ -27,7 +27,7 @@ def gmail_function(receipient_email,subject_line,email_body,attachment_path):
     # Create the email message
     msg = MIMEMultipart()
     # msg["From"] = sender_email
-    msg["From"] = formataddr(("Data Team Uganda", sender_email))
+    msg["From"] = formataddr(("Yalelo Uganda Limited", sender_email))
     msg["To"] = receipient_email
     msg["Subject"] = subject_line
 

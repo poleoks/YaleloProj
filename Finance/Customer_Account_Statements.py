@@ -1,5 +1,8 @@
+import os
 import sys
 import random
+import glob
+
 
 save_dir = "C:/Users/Administrator/Documents/Python_Automations/"
 # save_dir = "D:/YU/ScriptCodez/"
@@ -22,7 +25,7 @@ end_date= datetime.today()
 start_date= datetime.today() - timedelta(days=60)
 start_date= start_date.strftime('%Y-%m-%d')
 print(formatted_date)
-# file_location=f"Customer Credit Report - {end_date}.xlsx"
+
 download_path="C:/Users/Administrator/Downloads/"
 download_address = os.path.join(download_path, "Customer account statement*.pdf")
 
@@ -42,125 +45,167 @@ except:
     print("Error occurred while initializing the browser")
 
 
-customer_list = {
-    # "Bertha's Kitchen " : "berthamusinguzi@gmail.com",
-    # "Oakridge catering  and hospitality " : "oaksridge.hosp@gmail.com",
-    # "Latitude Zero Degrees Limited" : "0accounts2@thelatitudehotels.com",
-    # "Sokony Africa Limited" : "accounts@qualityhill.biz,eowora@lepetitvillage.net,pnamususwa@lepetitvillage.net",
-    "Cakely (U) Limited" : "Cafecakely@gmail.com",
-    "Mapenzi Grill" : "Jeraldoboth14@gmail.com",
-    "Extreme park Busiika" : "Accounts@extremeadventures.co.ug",
-    "Villa Kololo" : "finance.villakololo@gmail.com",
-    "Great Habib " : "minahnabs@gmail.com",
-    "Kampala Serena" : "jeanne.ahairwe@serenahotels.com",
-    "D A Fish and More Freshness Uganda" : "kiyingirichard32@gmail.com",
-    "Rhino Restaurant " : "Info@comforthotel.co.ug",
-    "Hotel la Vena " : "lavenahotel81@gmail.com",
-    "Kalanoga resort " : "reservations@kalanoga.com",
-    "Forest Park resort " : "forestparkresort@gmail.com",
-    "Natures green resort " : "ybirigwa@yahoo.com",
-    "Caramel café " : "caramelacc2018@gmail.com",
-    "Zal Psalms resort" : "zalpalms@gmail.com",
-    "Fresh Kyenyanja" : "benardnsengiyunva@gmail.com",
-    "Jinja Sailing Club" : "accounts@jinjasailingclub.com",
-    "MADA HOLDINGS ( JINJA NILE RESORT" : "fcug@madahotels.com"
-    }
-for customer, gmail_ac in customer_list.items():  
+customer_list = [
+    {"customer": "YUCS007697", "name": "Kampala Serena ", "email": "jeanne.ahairwe@serenahotels.com"},
+    {"customer": "YUCS004247", "name": "D A Fish and More Freshness Uganda", "email": "kiyingirichard32@gmail.com"},
+    {"customer": "YUCS002280", "name": "Rhino Restaurant ", "email": "Info@comforthotel.co.ug"},
+    {"customer": "YUCS002701", "name": "Hotel la Vena ", "email": "lavenahotel81@gmail.com"},
+    {"customer": "YUCS002169", "name": "Kalanoga resort ", "email": "reservations@kalanoga.com"},
+    {"customer": "YUCS002260", "name": "Forest Park resort ", "email": "forestparkresort@gmail.com"},
+    {"customer": "YUCS002289", "name": "Natures green resort ", "email": "ybirigwa@yahoo.com"},
+    {"customer": "YUCS003081", "name": "Zal Psalms resort ", "email": "zalpalms@gmail.com"},
+    {"customer": "YUCS002925", "name": "Caramel café ", "email": "caramelacc2018@gmail.com"},
+    {"customer": "YUCS002185", "name": "Fresh Kyenyanja ", "email": "benardnsengiyunva@gmail.com"},
+    {"customer": "YUCS002095", "name": "Jinja Sailing Club ", "email": "accounts@jinjasailingclub.com"},
+    {"customer": "YUCS007125", "name": "MADA HOLDINGS ( JINJA NILE RESORT", "email": "fcug@madahotels.com"},
+    {"customer": "YUCS001610", "name": "Bertha's Kitchen", "email": "berthamusinguzi@gmail.com"},
+    {"customer": "YUCS002155", "name": "Oakridge catering  and hospitality ", "email": "oaksridge.hosp@gmail.com"},
+    {"customer": "YUCS001951", "name": "Latitude Zero Degrees Limited", "email": "0accounts2@thelatitudehotels.com"},
+    {"customer": "YUCS002244", "name": "Sokony Africa Limited", "email": "accounts@qualityhill.biz,eowora@lepetitvillage.net,pnamususwa@lepetitvillage.net"},
+    {"customer": "YUCS001733", "name": "Mapenzi Grill", "email": "Jeraldoboth14@gmail.com"},
+    {"customer": "YUCS001911", "name": "Extreme park Busiika", "email": "Accounts@extremeadventures.co.ug"},
+    {"customer": "YUCS002175", "name": "Villa Kololo", "email": "finance.villakololo@gmail.com"},
+    {"customer": "YUCS004127", "name": "Great Habib ", "email": "minahnabs@gmail.com"}
+    ]
+for customer, name_, gmail_ac in [(x['customer'], x['name'], x['email']) for x in customer_list]:
+    print(customer, name_, gmail_ac)
+
     time.sleep(3)
     browser.get('https://fw-d365-prod.operations.dynamics.com/?cmp=yu&mi=CustTableListPage')
 
     time.sleep(3)
     Customer_filt=WebDriverWait(browser, 20).until(
-         EC.presence_of_element_located((By.XPATH, '//*[@name="QuickFilterControl_Input"]'))
+         EC.presence_of_element_located((By.XPATH, '//*[@Name="QuickFilterControl_Input"]'))
     )
     Customer_filt.click()
+    time.sleep(1)
     Customer_filt.clear()
+    time.sleep(1)
     Customer_filt.send_keys(customer)
-    print(f"Searching for {customer}...")
-
-    xpath = '//*[@id="custtablelistpage_1_QuickFilterControl_listbox_item1"]'
+    print(f"Searching for {name_}...")
+    time.sleep(3)
+    xpath = '//*[@id="custtablelistpage_1_QuickFilterControl_listbox_item0"]'
 
     option = WebDriverWait(browser, 20).until(
         EC.visibility_of_element_located((By.XPATH, xpath))
         )
+    time.sleep(1)
 
     browser.execute_script(
         "arguments[0].scrollIntoView({block: 'center'});", option
-        )
-
+    )
+    time.sleep(1)
     ActionChains(browser).move_to_element(option).click().perform()
-
-    
+    time.sleep(3)
 
     WebDriverWait(browser, 15).until(
             EC.presence_of_element_located((By.XPATH, '(//*[@focusable="false"])[1]'))
             ).click()
     time.sleep(5)
     #open account details
-    element = WebDriverWait(browser, 15).until(
-            EC.element_to_be_clickable(
-                (By.XPATH, '//*[@id="CustTable_AccountNum_3_0_0_input"]')
-            )
-        )
-    time.sleep(2)
-    print(f"Double-clicking on account number for {customer}...")
-    ActionChains(browser).double_click(element).perform()
 
-    print(f"Opening account details for {customer}...")
-    time.sleep(15)
+    xpath = '//*[@name="mibCustAccountStatementExt"]'
+    element = WebDriverWait(browser, 15).until(
+        EC.element_to_be_clickable((By.XPATH, xpath))
+    )
+    # ActionChains(browser).double_click(element).perform()
+    element.click()
+    try:
+        WebDriverWait(browser, 15).until(
+            EC.presence_of_element_located((By.XPATH, '//*[@aria-expanded="true" and @aria-label="Parameters"]'))
+        )
+        pass
+    except TimeoutException:
+        WebDriverWait(browser, 15).until(
+            EC.presence_of_element_located((By.XPATH, '//*[@aria-expanded="false" and @aria-label="Parameters"]'))
+        ).click()
+    
+    optionx=WebDriverWait(browser, 15).until(
+        EC.element_to_be_clickable((By.XPATH, '//input[@name="Fld2_1"]'))
+    )
+    optionx.click()
+    time.sleep(1)
+    optionx.clear()
+    time.sleep(1)
+    optionx.send_keys("CP")
+    time.sleep(1)
+    
+    
+
+    WebDriverWait(browser, 15).until(
+        EC.presence_of_element_located((By.XPATH, "//*[@class='button-label' and text()='OK']"))
+    ).click()
+    print(f"Clicked on account details for {name_}...")
+    time.sleep(5)
+
 
     max_attempts = 5
 
     for attempt in range(1, max_attempts + 1):
-                
-        for d in download_address:
-            if os.path.exists(d):
-                os.remove(d)
-                print(f"Deleted file: {d}")
-            else:
-                print(f"File not found: {d}")
-            
+        # try:        
+        #     for d in download_address:
+        #         if os.path.exists(d):
+        #             os.remove(d)
+        #             print(f"Deleted file: {d}")
+        #         else:
+        #             print(f"File not found: {d}")
+        # except Exception as e:
+        #     print(f"Error deleting file: {e}")    
         number = random.randint(1, 10)
         numbere = random.randint(1, 10)
         start_date = (datetime.today() - timedelta(days=attempt+60+number)).strftime('%m/%d/%Y')
         end_date = (datetime.today() + timedelta(days=attempt+numbere)).strftime('%m/%d/%Y')
         try:
-            print(f"Attempt {attempt} for {customer}...")
+            time.sleep(attempt * 10)
+            print(f"Attempt {attempt} for {name_}...")
 
             # Click on the "Account Statement" button
-            WebDriverWait(browser, 15).until(
-                EC.presence_of_element_located((By.XPATH, '//*[@name="mibCustAccountStatementExt"]'))
-                ).click()
-            print(f"Generating account statement for {customer}...")
+            try:
+                stmt  =WebDriverWait(browser, 15).until(
+                    EC.presence_of_element_located((By.XPATH, '//*[@name="mibCustAccountStatementExt"]'))
+                    )
+                try:
+                    stmt.click()
+                    print(f"Clicked on account statement button for {name_}...")
+                except Exception as e:
+                    print(f"Error clicking on account statement button for {name_}: {e}")
+            except TimeoutException:
+                print(f"Attempt {attempt} unsuccessful for {name_}")
+          
+            print(f"Generating account statement for {name_}...")
 
             # Select the date range for the statement
             sd= WebDriverWait(browser, 15).until(
                 EC.presence_of_element_located((By.XPATH, '(//*[@aria-controls="ui-datepicker-div"])[1]'))
                 )
             sd.click()
+            time.sleep(1)
             sd.send_keys(Keys.CONTROL, "a")
             sd.send_keys(start_date)
+            time.sleep(1)
             sd.send_keys(Keys.TAB)
 
-            print(f"Selecting start date for {customer}...")
+            print(f"Selecting start date for {name_}...")
             time.sleep(2)
             # Select the end date for the statement
             ed= WebDriverWait(browser, 5).until(
                 EC.presence_of_element_located((By.XPATH, '(//*[@aria-controls="ui-datepicker-div"])[2]'))
                 )
             ed.click()
+            time.sleep(1)
             ed.send_keys(Keys.CONTROL, "a")
             ed.send_keys(end_date)
+            time.sleep(1)
             ed.send_keys(Keys.TAB)
             
-            print(f"Selecting end date for {customer}...")
+            print(f"Selecting end date for {name_}...")
             time.sleep(2)
 
             # Click the "OK" button to generate the statement
             WebDriverWait(browser, 5).until(
                 EC.presence_of_element_located((By.XPATH, '//*[contains(text(),"OK")]'))
                 ).click()
-            print(f"Account statement generation for {customer} has started.")
+            print(f"Account statement generation for {name_} has started.")
             time.sleep(5)  # Wait for the statement to be generated 
             #Click on the "Export" button to export the statement to Excel
             # Confirm processing operation
@@ -169,48 +214,48 @@ for customer, gmail_ac in customer_list.items():
                       (By.XPATH, '(//*[contains(text(),"Processing operation - Customer account statement")])[1]'))
                       )
 
-            print(f"SUCCESS: Statement generation started for {customer}")
+            print(f"SUCCESS: Statement generation started for {name_}")
             break
 
         except TimeoutException:
-            print(f"Attempt {attempt} unsuccessful for {customer}")
+            print(f"Attempt {attempt} unsuccessful for {name_}")
 
     WebDriverWait(browser, 215).until(
          EC.presence_of_element_located((By.XPATH, '//*[@class="button-label button-label-dropDown" and contains(@id,"PdfViewerExportMenuButton_label")]'))
          ).click()
     
-    print(f"Clicking export button for {customer}...")
+    print(f"Clicking export button for {name_}...")
 
     #choose pdf option
     WebDriverWait(browser, 15).until(
          EC.presence_of_element_located((By.XPATH, '//*[@data-dyn-controlname="PdfViewerExportToPdfButton"]'))
          ).click()
-    print(f"Exporting account statement to pdf for {customer}...")
+    print(f"Exporting account statement to pdf for {name_}...")
 
     # WebDriverWait(browser, 15).until(
     #      EC.presence_of_element_located((By.XPATH, '//*[@data-dyn-controlname="SystemDefinedCloseButton"]'))
     #      ).click()
-    
+    download_address = glob.glob(
+        os.path.join(download_path, "Customer account statement*.pdf")
+    )
 
     # Wait for the file to download (this might need adjustments based on download time)
-    WebDriverWait(browser, 5*60).until(
-         lambda driver: len(glob.glob(f"{download_address}")) > len(f_path)
+    WebDriverWait(browser, 2*60).until(
+         lambda driver: len(f"{download_address}") > len(f_path)
          )
     print("Export to PDF completed")
 
 
     # name the email subject
-    subject = f"{customer} Accounts Statement - {formatted_date}"
+    subject = f"{name_} Accounts Statement - {formatted_date}"
 
     # Define the email function (dont call it email!)
-    body = "Greetings,\nI trust this email finds you well.\nPlease find attached your statement for your reconciliation and subsequent payment upon completion.\nKindly ensure that this amount is settled promptly.\n\nYour cooperation will be greatly appreciated."
+    body = f"Greetings {name_},\nI trust this email finds you well.\nPlease find attached your statement for your reconciliation and subsequent payment upon completion.\nKindly ensure that this amount is settled promptly.\n\nYour cooperation will be greatly appreciated."
     # Define the file to attach
 
     # from YaleloProj.gmail_sender import gmail_function
     
-    download_address = glob.glob(
-        os.path.join(download_path, "Customer account statement*.pdf")
-    )
+   
 
     if download_address:
         attachment_path = download_address[-1]
@@ -221,13 +266,13 @@ for customer, gmail_ac in customer_list.items():
             email_body=body,
             attachment_path=attachment_path
         )
-    else:
-        print("No customer account statement PDF found.")
-    for d in download_address:
-        if os.path.exists(d):
-            os.remove(d)
-            print(f"Deleted file: {d}")
-        else:
-            print(f"File not found: {d}")
+        print(f"Email sent to {name_} with attachment {attachment_path}")
+        time.sleep(5)
+        os.remove(attachment_path)
+        print(f"{name_} file deleted")
+    time.sleep(2)
+    # else:
+    #     print("No customer account statement PDF found.")
+   
 time.sleep(10)
 kill_browser("chrome")
