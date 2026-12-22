@@ -35,7 +35,7 @@ customer_list = [
     {"customer": "YUCS004247", "name": "D A Fish and More Freshness Uganda", "email": "kiyingirichard32@gmail.com"},
     {"customer": "YUCS002280", "name": "Rhino Restaurant ", "email": "Info@comforthotel.co.ug"},
     {"customer": "YUCS002701", "name": "Hotel la Vena ", "email": "lavenahotel81@gmail.com"},
-    {"customer": "YUCS002169", "name": "Kalanoga resort ", "email": "reservations@kalanoga.com"},
+    # {"customer": "YUCS002169", "name": "Kalanoga resort ", "email": "reservations@kalanoga.com"},
     {"customer": "YUCS002260", "name": "Forest Park resort ", "email": "forestparkresort@gmail.com"},
     {"customer": "YUCS002289", "name": "Natures green resort ", "email": "ybirigwa@yahoo.com"},
     {"customer": "YUCS003081", "name": "Zal Psalms resort ", "email": "zalpalms@gmail.com"},
