@@ -256,12 +256,7 @@ for customer, name_, gmail_ac in [(x['customer'], x['name'], x['email']) for x i
         time.sleep(0.5)
         size_2 = os.path.getsize(latest_pdf)
         return size_1 == size_2
-
-
     WebDriverWait(browser, 120).until(download_finished)
-    
-    
-
 
     # name the email subject
     subject = f"{name_} Accounts Statement - {formatted_date}"
