@@ -277,7 +277,7 @@ for customer, name_, gmail_ac in [(x['customer'], x['name'], x['email']) for x i
     attachment_path = "C:/Users/Administrator/Downloads/Customer account statement.pdf"
    
     gmail_function(
-        f'{gmail_ac}', #, vguzman@yalelo.ug, btumwebaze@yalelo.ug, areasaleslead@yalelo.ug',
+        f'{gmail_ac}, vguzman@yalelo.ug, btumwebaze@yalelo.ug, areasaleslead@yalelo.ug',
         subject_line=subject,
         email_body=body,
         attachment_path=attachment_path
