@@ -29,37 +29,28 @@ print(formatted_date)
 download_path="C:/Users/Administrator/Downloads/"
 download_address = os.path.join(download_path, "Customer account statement*.pdf")
 from gmail_sender import gmail_function
-# for d in glob.glob(download_address):
-#     if os.path.exists(d):
-#         os.remove(d)
-#         print(f"Deleted file: {d}")
-#     else:
-#         print(f"File not found: {d}")
-
-
-
 
 customer_list = [
-    {"customer": "YUCS007697", "name": "Kampala Serena ", "email": "poleoks@gmail.com"},#jeanne.ahairwe@serenahotels.com"},
-    {"customer": "YUCS004247", "name": "D A Fish and More Freshness Uganda", "email": "poleoks@gmail.com"},#kiyingirichard32@gmail.com"},
-    {"customer": "YUCS002280", "name": "Rhino Restaurant ", "email": "poleoks@gmail.com"},#Info@comforthotel.co.ug"},
-    {"customer": "YUCS002701", "name": "Hotel la Vena ", "email": "poleoks@gmail.com"},#lavenahotel81@gmail.com"},
-    {"customer": "YUCS002169", "name": "Kalanoga resort ", "email": "poleoks@gmail.com"},#reservations@kalanoga.com"},
-    {"customer": "YUCS002260", "name": "Forest Park resort ", "email": "poleoks@gmail.com"},#forestparkresort@gmail.com"},
-    {"customer": "YUCS002289", "name": "Natures green resort ", "email": "poleoks@gmail.com"},#ybirigwa@yahoo.com"},
-    {"customer": "YUCS003081", "name": "Zal Psalms resort ", "email": "poleoks@gmail.com"},#zalpalms@gmail.com"},
-    {"customer": "YUCS002925", "name": "Caramel café ", "email": "poleoks@gmail.com"},#caramelacc2018@gmail.com"},
-    {"customer": "YUCS002185", "name": "Fresh Kyenyanja ", "email": "poleoks@gmail.com"},#benardnsengiyunva@gmail.com"},
-    {"customer": "YUCS002095", "name": "Jinja Sailing Club ", "email": "poleoks@gmail.com"},#accounts@jinjasailingclub.com"},
-    {"customer": "YUCS007125", "name": "MADA HOLDINGS ( JINJA NILE RESORT", "email": "poleoks@gmail.com"},#fcug@madahotels.com"},
-    {"customer": "YUCS001610", "name": "Bertha's Kitchen", "email": "poleoks@gmail.com"},#berthamusinguzi@gmail.com"},
-    {"customer": "YUCS002155", "name": "Oakridge catering  and hospitality ", "email": "poleoks@gmail.com"},#oaksridge.hosp@gmail.com"},
-    {"customer": "YUCS001951", "name": "Latitude Zero Degrees Limited", "email": "poleoks@gmail.com"},#0accounts2@thelatitudehotels.com"},
-    {"customer": "YUCS002244", "name": "Sokony Africa Limited", "email": "poleoks@gmail.com"},#accounts@qualityhill.biz,eowora@lepetitvillage.net,pnamususwa@lepetitvillage.net"},
-    {"customer": "YUCS001733", "name": "Mapenzi Grill", "email": "poleoks@gmail.com"},#Jeraldoboth14@gmail.com"},
-    {"customer": "YUCS001911", "name": "Extreme park Busiika", "email": "poleoks@gmail.com"},#Accounts@extremeadventures.co.ug"},
-    {"customer": "YUCS002175", "name": "Villa Kololo", "email": "poleoks@gmail.com"},#finance.villakololo@gmail.com"},
-    {"customer": "YUCS004127", "name": "Great Habib ", "email": "poleoks@gmail.com"}#minahnabs@gmail.com"}
+    {"customer": "YUCS007697", "name": "Kampala Serena ", "email": "jeanne.ahairwe@serenahotels.com"},
+    {"customer": "YUCS004247", "name": "D A Fish and More Freshness Uganda", "email": "kiyingirichard32@gmail.com"},
+    {"customer": "YUCS002280", "name": "Rhino Restaurant ", "email": "Info@comforthotel.co.ug"},
+    {"customer": "YUCS002701", "name": "Hotel la Vena ", "email": "lavenahotel81@gmail.com"},
+    {"customer": "YUCS002169", "name": "Kalanoga resort ", "email": "reservations@kalanoga.com"},
+    {"customer": "YUCS002260", "name": "Forest Park resort ", "email": "forestparkresort@gmail.com"},
+    {"customer": "YUCS002289", "name": "Natures green resort ", "email": "ybirigwa@yahoo.com"},
+    {"customer": "YUCS003081", "name": "Zal Psalms resort ", "email": "zalpalms@gmail.com"},
+    {"customer": "YUCS002925", "name": "Caramel café ", "email": "caramelacc2018@gmail.com"},
+    {"customer": "YUCS002185", "name": "Fresh Kyenyanja ", "email": "freshkyenyanja@gmail.com, benardnsengiyunva@gmail.com"},
+    {"customer": "YUCS002095", "name": "Jinja Sailing Club ", "email": "accounts@jinjasailingclub.com"},
+    {"customer": "YUCS007125", "name": "MADA HOLDINGS ( JINJA NILE RESORT", "email": "fcug@madahotels.com"},
+    {"customer": "YUCS001610", "name": "Bertha's Kitchen", "email": "berthamusinguzi@gmail.com"},
+    {"customer": "YUCS002155", "name": "Oakridge catering  and hospitality ", "email": "oaksridge.hosp@gmail.com"},
+    {"customer": "YUCS001951", "name": "Latitude Zero Degrees Limited", "email": "0accounts2@thelatitudehotels.com"},
+    {"customer": "YUCS002244", "name": "Sokony Africa Limited", "email": "accounts@qualityhill.biz,eowora@lepetitvillage.net,pnamususwa@lepetitvillage.net"},
+    {"customer": "YUCS001733", "name": "Mapenzi Grill", "email": "Jeraldoboth14@gmail.com"},
+    {"customer": "YUCS001911", "name": "Extreme park Busiika", "email": "Accounts@extremeadventures.co.ug"},
+    {"customer": "YUCS002175", "name": "Villa Kololo", "email": "finance.villakololo@gmail.com"},
+    {"customer": "YUCS004127", "name": "Great Habib ", "email": "minahnabs@gmail.com"}
     ]
 for customer, name_, gmail_ac in [(x['customer'], x['name'], x['email']) for x in customer_list]:
     print(customer, name_, gmail_ac)
@@ -135,15 +126,7 @@ for customer, name_, gmail_ac in [(x['customer'], x['name'], x['email']) for x i
 
     max_attempts = 5
 
-    for attempt in range(1, max_attempts + 1):
-        # try:        
-        #     for d in download_address:
-        #         os.remove(d)
-        #         print(f"Deleted file: {d}")
-        #     else:
-        #         print(f"File not found: {d}")
-        # except Exception as e:
-        #     print(f"Error deleting file: {e}")   
+    for attempt in range(1, max_attempts + 1):  
         import os
 
         download_path = r"C:/Users/Administrator/Downloads"
@@ -244,9 +227,6 @@ for customer, name_, gmail_ac in [(x['customer'], x['name'], x['email']) for x i
          ).click()
     print(f"Exporting account statement to pdf for {name_}...")
 
-    # WebDriverWait(browser, 15).until(
-    #      EC.presence_of_element_located((By.XPATH, '//*[@data-dyn-controlname="SystemDefinedCloseButton"]'))
-    #      ).click()
     download_address = glob.glob(
         os.path.join(download_path, "Customer account statement*.pdf")
     )
