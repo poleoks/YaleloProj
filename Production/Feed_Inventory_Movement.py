@@ -44,71 +44,135 @@ current_dir= f"{dir_path}"
 # ss_name ='Feed.png'
 ss_path=current_dir#+ss_name
 
+# yesterday report
+# report_url = "https://app.powerbi.com/groups/6514fc4d-2ddc-4df0-8cd7-1a6a5f7deed8/reports/e33a4d76-14e2-475d-b035-62fb4a47e444/dcb0352f39e3d11a9aba"
+# today
 report_url="https://app.powerbi.com/groups/6514fc4d-2ddc-4df0-8cd7-1a6a5f7deed8/reports/e33a4d76-14e2-475d-b035-62fb4a47e444/50e17e2aa4e3c53a2f4c"
 
 # wait for report load
 #%%
-pbi_sign_in(repo_url=report_url)
-##wait for a max of 5 mins until full load
-for jj in ['BS','GA','GB','GC','GD','GE','GF','GG','GH','GI','NA','NB','NC','ND']:
-    try:
-        browser.find_element(By.XPATH, f"//*[@title='{jj}']").click()
-        time.sleep(7)
-        # Take a screenshot of the report and save it to a file
-        browser.save_screenshot(f"{ss_path}/{jj}_Feed.png")
-        print(f"{jj} screenshot taken!")
-        time.sleep(2)
-    except:
-        pass
 
-    time.sleep(2)
-print("successfully taken screenshots!!!")
+# Login and load Power BI report
+pbi_sign_in(repo_url=report_url)
+
+os.makedirs(dir_path, exist_ok=True)
+
+jj_items = [
+    'BS', 'GA', 'GB', 'GC', 'GD', 'GE', 'GF',
+    'GG', 'GH', 'GI', 'NA', 'NB', 'NC', 'ND'
+]
+
+successful_screenshots = []
+
+for jj in jj_items:
+    try:
+        elements = browser.find_elements(By.XPATH, f"//*[@title='{jj}']")
+
+        if not elements:
+            print(f"Skipping {jj}: Item not available.")
+            continue
+
+        elements[0].click()
+        time.sleep(7)
+
+        filename = f"{jj}_Feed.png"
+        screenshot_path = os.path.join(dir_path, filename)
+
+        if browser.save_screenshot(screenshot_path):
+            successful_screenshots.append(filename)
+            print(f"{jj} screenshot taken!")
+        else:
+            print(f"Failed to save screenshot for {jj}")
+
+        time.sleep(2)
+
+    except Exception as e:
+        print(f"Error processing {jj}: {e}")
+        continue
+
+print(f"\nSuccessfully captured {len(successful_screenshots)} screenshots.")
+print("Missing screenshots:", set(f"{jj}_Feed.png" for jj in jj_items) - set(successful_screenshots))
 
 time.sleep(5)
 
-#%%
 
-#send whatsapp messages
+# ==========================================
+# WHATSAPP MESSAGES
+# ==========================================
+
 groups_t = [
-    'Grow Out feeding', 'Grow Out feeding', 'Grow Out feeding', 'Grow Out feeding',
-    'Grow Out feeding', 'Grow Out feeding', 'Grow Out feeding','Grow Out feeding',
-    'Grow Out feeding',
-    'Nursery YU', 'Nursery YU', 'Nursery YU','Nursery YU','Nursery YU',
-    'FEED LOGISTICS', 'FEED LOGISTICS', 'FEED LOGISTICS', 'FEED LOGISTICS',
-    'FEED LOGISTICS', 'FEED LOGISTICS', 'FEED LOGISTICS','FEED LOGISTICS', 'FEED LOGISTICS', 
-    'FEED LOGISTICS', 'FEED LOGISTICS', 'FEED LOGISTICS', 'FEED LOGISTICS', 'FEED LOGISTICS', 
+    'Grow Out feeding'
+] * 9 + [
+    'Nursery YU'
+] * 5 + [
+    'FEED LOGISTICS'
+] * 14 + [
     'Pole D&A'
-    ]
-
-# test_groups_t = ['Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A',
-#                  'Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A',
-#                  'Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A','Pole D&A',
-#                  'Pole D&A','Pole D&A','Pole D&A'
-#                  ]
+]
 
 messages_t = [
-    'Platform: GA_Feed', 'Platform: GB_Feed', 'Platform: GC_Feed', 'Platform: GD_Feed', 
-    'Platform: GE_Feed', 'Platform: GF_Feed', 'Platform: GG_Feed', 'Platform: GH_Feed',
+    'Platform: GA_Feed', 'Platform: GB_Feed',
+    'Platform: GC_Feed', 'Platform: GD_Feed',
+    'Platform: GE_Feed', 'Platform: GF_Feed',
+    'Platform: GG_Feed', 'Platform: GH_Feed',
     'Platform: GI_Feed',
-    'Platform: NA_Feed', 'Platform: NB_Feed', 'Platform: NC_Feed', 'Platform: ND_Feed', 
-    'Platform: BS_Feed',
-    'Platform: GA_Feed', 
-    'Platform: GB_Feed', 'Platform: GC_Feed', 'Platform: GD_Feed', 'Platform: GE_Feed', 
-    'Platform: GF_Feed', 'Platform: GG_Feed','Platform: GH_Feed','Platform: GI_Feed', 
-    'Platform: NA_Feed', 'Platform: NB_Feed', 
-    'Platform: NC_Feed', 'Platform: ND_Feed', 'Platform: BS_Feed', 'Platform: GA_Feed'
-    ]
-files_t = [
-    'GA_Feed.png', 'GB_Feed.png', 'GC_Feed.png', 'GD_Feed.png', 
-    'GE_Feed.png', 'GF_Feed.png', 'GG_Feed.png', 'GH_Feed.png','GI_Feed.png',
-    'NA_Feed.png', 'NB_Feed.png', 'NC_Feed.png', 'ND_Feed.png', 'BS_Feed.png',
-    'GA_Feed.png', 'GB_Feed.png', 'GC_Feed.png', 'GD_Feed.png', 
-    'GE_Feed.png', 'GF_Feed.png', 'GG_Feed.png','GH_Feed.png','GI_Feed.png',
-    'NA_Feed.png', 'NB_Feed.png', 'NC_Feed.png', 'ND_Feed.png','BS_Feed.png','GA_Feed.png'
-    ]
 
-whatsapp_share(groups_t, messages_t,files_t, dir_path, Yvone)
-time.sleep(5)
+    'Platform: NA_Feed', 'Platform: NB_Feed',
+    'Platform: NC_Feed', 'Platform: ND_Feed',
+    'Platform: BS_Feed',
+
+    'Platform: GA_Feed', 'Platform: GB_Feed',
+    'Platform: GC_Feed', 'Platform: GD_Feed',
+    'Platform: GE_Feed', 'Platform: GF_Feed',
+    'Platform: GG_Feed', 'Platform: GH_Feed',
+    'Platform: GI_Feed', 'Platform: NA_Feed',
+    'Platform: NB_Feed', 'Platform: NC_Feed',
+    'Platform: ND_Feed', 'Platform: BS_Feed',
+
+    'Platform: GA_Feed'
+]
+
+files_t = [
+    f"{jj}_Feed.png" for jj in [
+        'GA', 'GB', 'GC', 'GD', 'GE', 'GF', 'GG',
+        'GH', 'GI', 'NA', 'NB', 'NC', 'ND', 'BS',
+        'GA', 'GB', 'GC', 'GD', 'GE', 'GF', 'GG',
+        'GH', 'GI', 'NA', 'NB', 'NC', 'ND', 'BS',
+        'GA'
+    ]
+]
+
+
+# Check that lists are aligned
+assert len(groups_t) == len(messages_t) == len(files_t), "WhatsApp lists have different lengths!"
+
+
+# Only include messages whose screenshot exists
+valid_messages = [
+    (group, message, filename)
+    for group, message, filename in zip(groups_t, messages_t, files_t)
+    if filename in successful_screenshots
+    and os.path.isfile(os.path.join(dir_path, filename))
+]
+
+if valid_messages:
+
+    groups_valid, messages_valid, files_valid = zip(*valid_messages)
+
+    print(f"\nSending {len(files_valid)} WhatsApp messages.")
+
+    whatsapp_share(
+        list(groups_valid),
+        list(messages_valid),
+        list(files_valid),
+        dir_path,
+        Yvone
+    )
+
+else:
+    print("No screenshots available. WhatsApp messages not sent.")
+
+print("\nProcess completed!")
 
 browser.quit()
 #%%

@@ -43,7 +43,7 @@ def whatsapp_sign_in(whatsapp_owner):
     return browser
 
 
-MIN_FILE_SIZE_BYTES = 50 * 1024
+MIN_FILE_SIZE_BYTES = 50 * 10
 def whatsapp_share(recipient_group, wsp_message, wsp_file, directory, profile_owner):
     browser = whatsapp_sign_in(profile_owner)
     group_data = {}
